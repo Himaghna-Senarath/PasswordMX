@@ -1,0 +1,19 @@
+{
+   "Entry":{
+      "Title":"Netflix Account",
+      "ModifiedDate":"2044.04.04",
+      "URL":"www.netflix.com",
+      "Type":"PasswordEntry",
+      "Entries":[
+         {"Service":"Netflix"},
+         {"AccountName":"me@gmail.com"},
+         {"Password":"I5a&alQQt"},
+         {"Notes":"..."},
+         {"custom02":"..."},
+         {"custom01":"..."}
+      ],
+      "Special":{
+         "URL":"www.netflix.com"
+      }
+   }
+}

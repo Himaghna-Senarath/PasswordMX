@@ -1,0 +1,108 @@
+.text-field {
+	-fx-border-radius: 90px;
+	-fx-background-color: #eeeeee;
+	
+}
+
+.separator{
+    -fx-background-color: #cccccc;
+    -fx-background-radius: 1;
+    
+    -fx-padding: 0px;
+    -fx-border-insets: 0px;
+    -fx-border-width: 0.01px;
+    -fx-border-color: black;
+}
+
+.button {
+    -fx-padding: 7px;
+    
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12px;
+    
+    -fx-border-radius: 12px;
+    -fx-border-width: 0.2px;
+    -fx-border-color: black;
+}
+
+.progress-bar {
+    -fx-accent: rgba(21, 211, 70, 0.85);
+}
+
+.progress-bar .bar {
+    -fx-padding: 1px;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+}
+
+.progress-bar > .track {
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+    -fx-text-box-border: black;
+    -fx-control-inner-background: transparent;
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+}
+
+.grid {
+    -fx-background-color: #eeeeee, #eeeeee ;
+    -fx-background-insets: 0, 1 1 0 0 ;
+    -fx-padding: 1 ;
+}
+
+.cell {
+    /* 1 pixel border around the left and bottom of each cell: */
+    -fx-background-color: #eeeeee, #eeeeee ;
+    -fx-background-insets: 0, 0 0 1 1 ;
+}
+
+
+.scroll-bar:horizontal .track,
+.scroll-bar:vertical .track{
+    -fx-background-color :transparent;
+    -fx-border-color :transparent;
+    -fx-background-radius : 0.0em;
+    -fx-border-radius :2.0em;
+}
+
+
+.scroll-bar:horizontal .increment-button ,
+.scroll-bar:horizontal .decrement-button {
+    -fx-background-color :transparent;
+    -fx-background-radius : 0.0em;
+    -fx-padding :0.0 0.0 10.0 0.0;
+
+}
+
+.scroll-bar:vertical .increment-button ,
+.scroll-bar:vertical .decrement-button {
+    -fx-background-color :transparent;
+    -fx-background-radius : 0.0em;
+    -fx-padding :0.0 10.0 0.0 0.0;
+
+}
+
+ .scroll-bar .increment-arrow,
+ .scroll-bar .decrement-arrow{
+    -fx-shape : " ";    
+    -fx-padding :0.15em 0.0;
+}
+
+ .scroll-bar:vertical .increment-arrow,
+ .scroll-bar:vertical .decrement-arrow{
+    -fx-shape : " ";    
+    -fx-padding :0.0 0.15em;
+}
+
+.scroll-bar:horizontal .thumb,
+.scroll-bar:vertical .thumb {
+    -fx-background-color :derive(black,90.0%);
+    -fx-background-insets : 2.0, 0.0, 0.0;
+    -fx-background-radius : 2.0em;
+}
+
+.scroll-bar:horizontal .thumb:hover,
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color :derive(#4D4C4F,10.0%);
+    -fx-background-insets : 2.0, 0.0, 0.0;
+    -fx-background-radius : 2.0em;
+}
