@@ -11,20 +11,24 @@ import java.util.Optional;
 
 public class Reset {
 
-    Dialog<ButtonType> dialog = new Dialog();
+    Dialog<ButtonType> dialog;
 
     public void init() {
 
         String reset = "Reset", exit = "Exit";
-        ButtonType exitB =  new ButtonType(exit, ButtonBar.ButtonData.CANCEL_CLOSE);
-        ButtonType resetB = new ButtonType(reset, ButtonBar.ButtonData.OK_DONE);
-        dialog.setContentText("Delete and Reset Everything? \n");
-        dialog.getDialogPane().getButtonTypes().addAll(exitB, resetB);
-        DialogPane dialogPane = dialog.getDialogPane();
 
-        try {
-            dialogPane.getStylesheets().add(Objects.requireNonNull(Main.class.getResource("style/application.css")).toExternalForm());
-        } catch (Exception ignored) {
+        if (dialog == null) {
+            dialog = new Dialog<>();
+            ButtonType exitB = new ButtonType(exit, ButtonBar.ButtonData.CANCEL_CLOSE);
+            ButtonType resetB = new ButtonType(reset, ButtonBar.ButtonData.OK_DONE);
+            dialog.setContentText("Delete and Reset Everything? \n");
+            dialog.getDialogPane().getButtonTypes().addAll(exitB, resetB);
+            DialogPane dialogPane = dialog.getDialogPane();
+
+            try {
+                dialogPane.getStylesheets().add(Objects.requireNonNull(Main.class.getResource("style/application.css")).toExternalForm());
+            } catch (Exception ignored) {
+            }
         }
 
         Optional<ButtonType> result = dialog.showAndWait();
