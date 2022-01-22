@@ -103,11 +103,10 @@ public class LoginController implements Initializable, IAuthenticationFormContro
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-		init();
     }
 
 	@Override
-	public void init() {
+	public void init(Stage stage) {
 		resetbutton.setOnMouseClicked(event -> reset());
 	}
    

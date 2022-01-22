@@ -3,6 +3,7 @@ package passwordmanagerx.ui.controllers.prompts;
 import javafx.scene.control.*;
 import passwordmanagerx.Data.Entries;
 import passwordmanagerx.Main;
+import passwordmanagerx.ui.controllers.CreateKeyController;
 import passwordmanagerx.utils.DateUtils;
 import passwordmanagerx.utils.SecurityLogs;
 
@@ -48,8 +49,7 @@ public class Reset {
         logs.setValue(SecurityLogs.LogItems.DateKeyCreated, null);
         logs.setValue(SecurityLogs.LogItems.DateLastLoginAttempt, null);
         logs.setValue(SecurityLogs.LogItems.DateLastLogin, null);
-
-        Main.createKey(Main.primaryStage);
+        Main.loadLayout(Main.class.getResource("fxml/createAccount.fxml"), new CreateKeyController(), Main.class.getResource("style/application.css"));
     }
 
 }
