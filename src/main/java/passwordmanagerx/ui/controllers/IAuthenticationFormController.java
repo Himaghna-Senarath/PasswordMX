@@ -2,11 +2,7 @@ package passwordmanagerx.ui.controllers;
 
 import javafx.event.ActionEvent;
 
-public interface IAuthenticationFormController {
-	/**
-	 * initialize components
-	 */
-	void init();
+public interface IAuthenticationFormController extends ILayoutController{
 
 	/**
 	 * after successful authentication
@@ -26,10 +22,5 @@ public interface IAuthenticationFormController {
 		if (validateInputs())
 			next();
 	}
-
-	/**
-	 * exit layout
-	 */
-	void exitLayout();
 
 }

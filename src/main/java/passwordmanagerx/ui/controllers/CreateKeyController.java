@@ -97,7 +97,7 @@ public class CreateKeyController implements Initializable, IAuthenticationFormCo
 	}
 	
 	@Override
-	public void init() {
+	public void init(Stage stage) {
 
 		passwordfield.textProperty().addListener(event -> passwordfield.pseudoClassStateChanged(
 				PseudoClass.getPseudoClass("error"),
@@ -110,7 +110,6 @@ public class CreateKeyController implements Initializable, IAuthenticationFormCo
 	
 	@Override
     public void initialize(URL url, ResourceBundle rb) {
-		init();
     }
 
 }

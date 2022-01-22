@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="413.0" prefWidth="336.0" style="-fx-background-color: #ffffff;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="passwordmanagerx.ui.controllers.CreateKeyController">
+<AnchorPane id="AnchorPane" prefHeight="413.0" prefWidth="336.0" style="-fx-background-color: #ffffff;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
     <children>
       <Pane layoutY="-1.0" prefHeight="72.0" prefWidth="336.0" style="-fx-background-color: #ffffff;" />
         <Pane layoutX="21.0" layoutY="30.0" prefHeight="413.0" prefWidth="293.0" AnchorPane.bottomAnchor="60.0" AnchorPane.topAnchor="30.0">
