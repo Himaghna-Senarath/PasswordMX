@@ -22,7 +22,6 @@ import javafx.stage.Stage;
 import passwordmanagerx.Data.Entries;
 import passwordmanagerx.Data.ProcessEntry;
 import passwordmanagerx.Main;
-import passwordmanagerx.Paths;
 import passwordmanagerx.ciphertools.AesKeyManager;
 
 public class PasswordDashboard implements ILayoutController {
@@ -298,8 +297,8 @@ public class PasswordDashboard implements ILayoutController {
 					entryState.setEntryController(entryController);
 					entryState.init(this, Main.loadEntry(entryController));
 				}
-				entryState.setState(EntryState.Mode.READMODE);
 				entryState.populateData(entry);
+				entryState.setState(EntryState.Mode.READMODE);
 				entryState.show();
 
 			});
@@ -310,8 +309,8 @@ public class PasswordDashboard implements ILayoutController {
 					entryState.setEntryController(entryController);
 					entryState.init(this, Main.loadEntry(entryController));
 				}
-				entryState.setState(EntryState.Mode.EDITMODE);
 				entryState.populateData(entry);
+				entryState.setState(EntryState.Mode.EDITMODE);
 				entryState.show();
 			});
 
@@ -331,7 +330,7 @@ public class PasswordDashboard implements ILayoutController {
 		scrollview.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
 		scrollview.setMinHeight(400);
 		scrollview.setMinWidth(439.0);
-		scrollview.getStyleClass().add(Paths.STYLESPATH.getPath() + "application.css");
+		//scrollview.getStyleClass().add(Paths.STYLESPATH.getPath() + "application.css");
 		dashboard.add(header, 0, 0);
 		dashboard.add(scrollview, 0, 1);
 
