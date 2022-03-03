@@ -2,6 +2,7 @@ package passwordmanagerx.utils;
 
 import org.json.JSONException;
 import org.json.JSONObject;
+import passwordmanagerx.ui.controllers.prompts.Error;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -14,6 +15,7 @@ public final class SecurityLogs {
 
     JSONObject config;
     File sifile;
+    Error error = new Error();
 
     public enum LogItems {
         DateLastLogin("DateLastLogin", null, String.class),
@@ -65,7 +67,7 @@ public final class SecurityLogs {
             }
 
         } catch (IOException ioe){
-            unexpectedError(ioe.toString());
+            error.init(ioe, System.Logger.Level.ERROR);
         }
     }
 
@@ -74,7 +76,7 @@ public final class SecurityLogs {
             sifile = new File(configfolder(), "securityInfo.json");
             sifile.createNewFile();
         } catch (IOException ioe) {
-            unexpectedError(ioe.toString());
+            error.init(ioe, System.Logger.Level.ERROR);
         }
     }
 
@@ -85,7 +87,7 @@ public final class SecurityLogs {
                     .toURI()).getParentFile();
 
         } catch (URISyntaxException i) {
-            unexpectedError(i.toString());
+            error.init(i, System.Logger.Level.ERROR);
             return null;
         }
         return folder;
@@ -111,12 +113,8 @@ public final class SecurityLogs {
             fw.write((String.valueOf(config)));
             fw.close();
         } catch (IOException ioe){
-            unexpectedError(ioe.toString());
+            error.init(ioe, System.Logger.Level.WARNING);
         }
-
-    }
-
-    private void unexpectedError(String msg){
 
     }
 

@@ -2,8 +2,10 @@ package passwordmanagerx.utils;
 
 import org.json.JSONException;
 import org.json.JSONObject;
+import passwordmanagerx.ui.controllers.prompts.Error;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -12,6 +14,7 @@ public final class Configuration {
 
     public static JSONObject config;
     File configfile;
+    Error error = new Error();
 
     public enum ConfigItems {
         PathToEntries("PathToEntries", "UNSPECIFIED"),
@@ -54,7 +57,7 @@ public final class Configuration {
             }
 
         } catch (IOException ioe){
-            unexpectedError(ioe.toString());
+            error.init(ioe, System.Logger.Level.ERROR);
         }
     }
 
@@ -63,7 +66,7 @@ public final class Configuration {
             configfile = new File(configfolder(), "config.json");
             configfile.createNewFile();
         } catch (IOException ioe) {
-            unexpectedError(ioe.toString());
+            error.init(ioe, System.Logger.Level.ERROR);
         }
     }
 
@@ -74,7 +77,7 @@ public final class Configuration {
                     .toURI()).getParentFile();
 
         } catch (Exception i) {
-            unexpectedError(i.toString());
+            error.init(i, System.Logger.Level.WARNING);
             return null;
         }
         return folder;
@@ -100,11 +103,9 @@ public final class Configuration {
             fw.write(String.valueOf(config));
             fw.close();
         } catch (IOException ioe){
-            unexpectedError(ioe.toString());
+            error.init(ioe, System.Logger.Level.WARNING);
         }
 
     }
 
-    public void unexpectedError(String msg){
-    }
 }
