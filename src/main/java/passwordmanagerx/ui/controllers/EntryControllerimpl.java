@@ -6,8 +6,8 @@ import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
@@ -26,7 +26,6 @@ import java.awt.Toolkit;
 import java.awt.datatransfer.StringSelection;
 import java.net.URL;
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.ResourceBundle;
 
@@ -34,24 +33,26 @@ public class EntryControllerimpl implements Initializable, EntryController {
 
 	@FXML protected Pane pane;
 	@FXML protected Button L, R, AE;
-	@FXML protected GridPane entrygrid;
+	@FXML protected Pane entrypane;
 	@FXML protected TextField name, url;
+	@FXML protected ScrollPane scr;
+	GridPane EntryGrid = new GridPane();
 
 	protected Stage window;
 	protected PasswordDashboard context = null;
 
-	List<Node> KeyFields = new LinkedList<>();
-	List<Node> ValueFields = new LinkedList<>();
+	int keyColumn = 0;
+	int valueColumn = 1;
 
-	int MaxEntryFields = 3;
+	int MaxEntryFields = 30;
 	boolean newEntry = false;
 	String currentEntryFileName = "";
+	ArrayList<Button> deleteBtns = new ArrayList<>();
 
 	@Override
 	public void exitLayout() {
 		if (window != null) {
 			window.close();
-			window.hide();
 		}
 	}
 
@@ -66,12 +67,27 @@ public class EntryControllerimpl implements Initializable, EntryController {
 	public void init(Stage stage) {
 		this.window = stage;
 
+		entrypane.getChildren().add(EntryGrid);
+		scr.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+		scr.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+
 		stage.setResizable(false);
 		pane.requestFocus();
 		configButtons();
 
-		createEntryFields();
+		newEntryField(3);
 		populateEntryFields(new ProcessEntry());
+	}
+
+	public void deleteEntryFieldsBottomTop(int upto) {
+		ArrayList<Node> nodes = new ArrayList<>(EntryGrid.getChildren());
+		for (Node node: nodes) {
+			int row = GridPane.getRowIndex(node);
+
+			if (row >= upto) {
+				EntryGrid.getChildren().remove(node);
+			}
+		}
 	}
 
 	@Override
@@ -79,12 +95,21 @@ public class EntryControllerimpl implements Initializable, EntryController {
 		int KeyColumn = 0, ValueColumn = 1, CopyButtonColumn = 2;
 
 		this.currentEntryFileName = data.getFileName();
- 		this.name.setText(data.getTitle());
+		this.name.setText(data.getTitle());
 		this.url.setText(data.getURL());
 
 		ArrayList<String[]> entries = data.getEntries();
 
-		for (Node node : entrygrid.getChildren()) {
+		int totalEntries = EntryGrid.getRowCount();
+
+		if (totalEntries < entries.size()) {
+			newEntryField(entries.size() - totalEntries);
+		}
+		else if (totalEntries > entries.size()) {
+			deleteEntryFieldsBottomTop(totalEntries - (totalEntries - entries.size()));
+		}
+
+		for (Node node : EntryGrid.getChildren()) {
 
 			int column = GridPane.getColumnIndex(node);
 			int row = GridPane.getRowIndex(node);
@@ -105,7 +130,7 @@ public class EntryControllerimpl implements Initializable, EntryController {
 		}
 
 	}
-	
+
 	public void configButtons() {
 		R.setText("Done");
 		R.setOnAction(event -> {
@@ -117,6 +142,8 @@ public class EntryControllerimpl implements Initializable, EntryController {
 		});
 		L.setVisible(false);
 		AE.setVisible(false);
+		AE.setText("+Add");
+		AE.setOnAction(event -> newEntryField(1));
 	}
 
 	private ArrayList<String[]> getEntries() {
@@ -125,10 +152,10 @@ public class EntryControllerimpl implements Initializable, EntryController {
 		ArrayList<String> values = new ArrayList<>();
 		ArrayList<String[]> entries = new ArrayList<>();
 
-		for (Node node: entrygrid.getChildren()){
-			if (GridPane.getColumnIndex(node) == 0){
+		for (Node node: EntryGrid.getChildren()){
+			if (GridPane.getColumnIndex(node) == keyColumn){
 				keys.add(GridPane.getRowIndex(node), ((TextField) node).getText());
-			} else if (GridPane.getColumnIndex(node) == 1){
+			} else if (GridPane.getColumnIndex(node) == valueColumn){
 				values.add(GridPane.getRowIndex(node), ((TextField) node).getText());
 			}
 		}
@@ -137,7 +164,6 @@ public class EntryControllerimpl implements Initializable, EntryController {
 			for (int i = 0; i < keys.size(); i++)
 				entries.add(new String[] {keys.get(i), values.get(i)});
 		}
-
 		return entries;
 	}
 
@@ -175,15 +201,17 @@ public class EntryControllerimpl implements Initializable, EntryController {
 
 	@Override
 	public void configEntryFields(Font font, String Style, boolean editAccess, boolean hideCopyButton) {
-		for (Node field : KeyFields) {
-			((TextField) field).setFont(font);
-			field.setStyle(Style);
-			((TextField) field).setEditable(editAccess);
-		}
-		for (Node field : ValueFields) {
-			((TextField) field).setFont(font);
-			field.setStyle(Style);
-			((TextField) field).setEditable(editAccess);
+
+		for (Node node : EntryGrid.getChildren()) {
+
+			int column = GridPane.getColumnIndex(node);
+
+			if (column == keyColumn || column == valueColumn) {
+
+				((TextField) node).setEditable(editAccess);
+				((TextField) node).setFont(font);
+				node.setStyle(Style);
+			}
 		}
 		url.setFont(font);
 		url.setEditable(editAccess);
@@ -192,6 +220,10 @@ public class EntryControllerimpl implements Initializable, EntryController {
 		name.setFont(font);
 		name.setEditable(editAccess);
 		name.setStyle(Style);
+
+		AE.setVisible(editAccess);
+
+		for (Button d: deleteBtns) d.setVisible(editAccess);
 	}
 
 	@Override
@@ -204,10 +236,18 @@ public class EntryControllerimpl implements Initializable, EntryController {
 		this.context =  context;
 	}
 
-	public void createEntryFields() {
+	public void newEntryField(int count) {
+		int totalEntries = EntryGrid.getRowCount();
+		int max = MaxEntryFields - totalEntries;
+		count = Math.min(count, (max));
+
+		if (count == 0) {
+			return;
+		}
+
 		List<List<Node>> grid = new ArrayList<>();
-		
-		for (int i = 0; i< MaxEntryFields; i++) {
+
+		for (int i = 0; i < count; i++) {
 			List<Node> row = new ArrayList<>();
 
 			TextField KEY = new TextField();
@@ -215,11 +255,11 @@ public class EntryControllerimpl implements Initializable, EntryController {
 			Button C = new Button();
 
 			C.setStyle("-fx-padding: 7px;\r\n"
-				+ "    -fx-background-color: #FFFFFF;\r\n"
-				+ "    -fx-background-radius: 4px;\r\n"
-				+ "    -fx-border-radius: 4px;\r\n"
-				+ "    -fx-border-width: 0.2px;\r\n"
-				+ "    -fx-border-color: #222222;");
+					+ "    -fx-background-color: #FFFFFF;\r\n"
+					+ "    -fx-background-radius: 4px;\r\n"
+					+ "    -fx-border-radius: 4px;\r\n"
+					+ "    -fx-border-width: 0.2px;\r\n"
+					+ "    -fx-border-color: #222222;");
 
 			try {
 				ImageView imageView = new ImageView(Main.class.getResource("images/icons/copy.png").toExternalForm());
@@ -231,36 +271,77 @@ public class EntryControllerimpl implements Initializable, EntryController {
 				C.setText("Copy");
 			}
 
-			KeyFields.add(KEY);
-			ValueFields.add(VALUE);
-
 			KEY.setAlignment(Pos.CENTER);
-			row.add(0, KEY);
-			row.add(1, VALUE);
+			row.add(keyColumn, KEY);
+			row.add(valueColumn, VALUE);
 			row.add(2, C);
+
 			grid.add(row);
 		}
-		
-		createEntryGrid(grid);
+
+		createEntryGrid(grid, totalEntries);
 
 	}
 
-	public void createEntryGrid(List<List<Node>> gridcontent) {
+	public void repositionEntries(int deletedItemIndex) {
+		ArrayList<Node> nodes = new ArrayList<>(EntryGrid.getChildren());
 
-		int x = 0, y = 0;
-		GridPane grid = entrygrid;
+		for (Node item : nodes) {
+			int itemRow = GridPane.getRowIndex(item);
+			if (itemRow > deletedItemIndex) {
+				EntryGrid.getChildren().remove(item);
+				GridPane.setConstraints(item, GridPane.getColumnIndex(item), itemRow-1);
+				EntryGrid.getChildren().add(item);
+			}
+		}
+	}
+
+	public void createEntryGrid(List<List<Node>> gridcontent, int tail) {
+
+		int x = 0, y = tail;
 
 		for (List<Node> row : gridcontent) {
+
+			Button delete_row_btn = new Button();
+
+			try {
+				ImageView delete_img = new ImageView(Main.class.getResource("images/icons/delete.png").toExternalForm());
+				delete_img.setFitHeight(13.5);
+				delete_img.setFitWidth(13.5);
+				delete_row_btn.setGraphic(delete_img);
+			} catch (Exception e) {
+			}
+
+			delete_row_btn.setOnMouseClicked(action -> {
+				int deletedItemIndex = -1;
+				for (Node item : row) {
+					deletedItemIndex = GridPane.getRowIndex(item);
+					EntryGrid.getChildren().remove(item);
+				}
+				repositionEntries(deletedItemIndex);
+			});
+
+			delete_row_btn.setStyle("-fx-padding: 7px;\r\n"
+					+ "    -fx-background-color: #FFFFFF;\r\n"
+					+ "    -fx-background-radius: 4px;\r\n"
+					+ "    -fx-border-radius: 4px;\r\n"
+					+ "    -fx-border-width: 0.2px;\r\n"
+					+ "    -fx-border-color: #222222;");
+
+			row.add(delete_row_btn);
+			deleteBtns.add(delete_row_btn);
 
 			for (Node item : row) {
 				GridPane.setHalignment(item, HPos.CENTER);
 				GridPane.setConstraints(item, x, y);
-				grid.getChildren().add(item);
+				EntryGrid.getChildren().add(item);
 				x++;
 			}
 			x = 0;
 			y++;
 		}
+
+		entrypane.setMinHeight((EntryGrid.getPrefHeight()));
 
 	}
 
