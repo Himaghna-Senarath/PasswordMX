@@ -297,8 +297,8 @@ public class PasswordDashboard implements ILayoutController {
 					entryState.setEntryController(entryController);
 					entryState.init(this, Main.loadEntry(entryController));
 				}
-				entryState.setState(EntryState.Mode.READMODE);
 				entryState.populateData(entry);
+				entryState.setState(EntryState.Mode.READMODE);
 				entryState.show();
 
 			});
@@ -309,8 +309,8 @@ public class PasswordDashboard implements ILayoutController {
 					entryState.setEntryController(entryController);
 					entryState.init(this, Main.loadEntry(entryController));
 				}
-				entryState.setState(EntryState.Mode.EDITMODE);
 				entryState.populateData(entry);
+				entryState.setState(EntryState.Mode.EDITMODE);
 				entryState.show();
 			});
 
